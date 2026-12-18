@@ -2,6 +2,7 @@ import http from "node:http";
 import { CareService } from "./care.js";
 import { loadConfig } from "./config.js";
 import { createApp } from "./http.js";
+import { serveHttps } from "./https.js";
 import { createLogger, errorMessage } from "./log.js";
 import { StateStore } from "./state.js";
 import { WampClient } from "./wamp.js";
@@ -26,7 +27,8 @@ const care = new CareService(
   await store.load(),
 );
 
-const server = http.createServer(createApp(config, logger, care));
+const app = createApp(config, logger, care);
+const server = http.createServer(app);
 server.requestTimeout = 120_000; // check-now answers within about 60 s
 server.headersTimeout = 30_000;
 server.maxConnections = 64;
@@ -47,9 +49,13 @@ server.listen(config.port, config.host, () => {
   care.start();
 });
 
+// The same page on https (port 443), once the box has its *.my.ava.do certificate
+const secure = config.httpsPort ? serveHttps(app, { port: config.httpsPort, host: config.host, logger, like: server }) : null;
+
 function shutdown(signal: string): void {
   logger.info(`${signal} received, shutting down`);
   care.stop();
+  secure?.stop();
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 5000).unref();
 }

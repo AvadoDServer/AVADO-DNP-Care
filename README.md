@@ -21,7 +21,7 @@ verdict and the status page: Care has no way to hide them.
 A status page at http://care.my.ava.do shows "AVADO is watching your box", the last check, open
 problems, and a "Check now" button.
 
-## API (port 80, inside the AVADO network only; no host ports)
+## API (ports 80 and 443, inside the AVADO network only; no host ports)
 
 | Route | What |
 |---|---|
