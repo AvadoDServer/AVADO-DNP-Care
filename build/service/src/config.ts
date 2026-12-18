@@ -4,6 +4,8 @@ import { DEFAULT_ALLOWED_HOSTNAMES } from "./host.js";
 export interface Config {
   host: string;
   port: number;
+  /** The same page with the box's *.my.ava.do certificate (https.ts). 0 = off. */
+  httpsPort: number;
   /** Priority Care backend (contract B). Care routes live under /api/care. */
   backendUrl: string;
   wampUrl: string;
@@ -68,6 +70,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     host: env.HOST || "0.0.0.0",
     port: num(env, "PORT", 80),
+    httpsPort: num(env, "HTTPS_PORT", 443),
     backendUrl: httpUrl(env, "BACKEND_URL", "https://priorityapi.ava.do"),
     wampUrl: httpUrl(env, "WAMP_URL", "ws://wamp.my.ava.do:8080/ws"),
     wampRealm: env.WAMP_REALM || "dappnode_admin",

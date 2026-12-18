@@ -29,7 +29,7 @@ RUN yarn build \
 
 ########## Port 80 without root
 # The node binary gets the file capability cap_net_bind_service, so the `node`
-# user can bind port 80 on every Docker version (NET_BIND_SERVICE is in
+# user can bind ports 80 and 443 on every Docker version (NET_BIND_SERVICE is in
 # Docker's default capability set). Docker 20.10+ would also allow it through
 # net.ipv4.ip_unprivileged_port_start=0, older Docker does not. setcap comes
 # from libcap2-bin, installed in this stage only.
@@ -71,5 +71,5 @@ ENV NODE_OPTIONS=--max-old-space-size=96 \
     PUBLIC_DIR=/usr/src/service/public \
     PORT=80
 WORKDIR /usr/src/service
-EXPOSE 80
+EXPOSE 80 443
 CMD ["node", "dist/server.js"]
