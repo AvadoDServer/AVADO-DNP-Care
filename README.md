@@ -118,3 +118,7 @@ yarn build
 
 The image build (`docker compose build`, linux/amd64) runs the type check and the tests; a red suite
 fails the build.
+
+## Licence
+
+AVADO's own code in this repository is licensed under the [GNU General Public License v3.0](LICENSE). Programs and files from other projects that are used or packaged here keep their own licences.
